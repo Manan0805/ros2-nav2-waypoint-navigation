@@ -1,0 +1,12 @@
+<!-- <gazebo>
+  <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+    <left_joint>motor_left</left_joint>
+    <right_joint>motor_right</right_joint>
+    <wheel_separation>0.17186</wheel_separation>
+    <wheel_diameter>0.065</wheel_diameter>
+    <publish_odom>true</publish_odom>
+    <publish_odom_tf>true</publish_odom_tf>
+    <odometry_frame>odom</odometry_frame>
+    <robot_base_frame>base_link</robot_base_frame>
+  </plugin>
+</gazebo> -->

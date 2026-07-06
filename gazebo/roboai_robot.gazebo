@@ -1,0 +1,88 @@
+<?xml version="1.0" ?>
+<robot name="roboai" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<xacro:property name="standard_friction" value="100.0" />
+<xacro:property name="wheel_friction" value="1000.0" />
+<xacro:property name="caster_friction" value="0.1" />
+<xacro:property name="base_color" value="Gazebo/Black" />
+<xacro:property name="wheel_color" value="Gazebo/Grey" />
+<xacro:property name="caster_color" value="Gazebo/Blue" />
+<xacro:property name="lidar_color" value="Gazebo/Orange" />
+<xacro:property name="camera_color" value="Gazebo/Red" />
+<!--  ##########  WHEEL FRICTION  ##########  -->
+
+<gazebo reference="wheel_right">
+  <material>${wheel_color}</material>
+  <mu1>${wheel_friction}</mu1>
+  <mu2>${wheel_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo>
+
+<gazebo reference="wheel_left">
+   <material>${wheel_color}</material>
+  <mu1>${wheel_friction}</mu1>
+  <mu2>${wheel_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo>
+
+<!--  ##########  CASTER FRICTION  ##########  -->
+
+ <gazebo reference="caster">
+  <material>${caster_color}</material>
+  <mu1>${caster_friction}</mu1>
+  <mu2>${caster_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo> 
+
+<!--  ##########  STANDARD FRICTION  ##########  -->
+
+<gazebo reference="base_link">
+  <material>${base_color}</material>
+  <mu1>${standard_friction}</mu1>
+  <mu2>${standard_friction}</mu2>
+  <selfCollide>true</selfCollide>
+  <gravity>true</gravity>
+</gazebo>
+
+ <gazebo reference="lidar_body">
+  <material>${lidar_color}</material>
+  <mu1>${standard_friction}</mu1>
+  <mu2>${standard_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo>
+
+<gazebo reference="lidar_motorend">
+  <material>${lidar_color}</material>
+  <mu1>${standard_friction}</mu1>
+  <mu2>${standard_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo>
+
+<gazebo reference="lidar_bottom">
+  <material>${lidar_color}</material>
+  <mu1>${standard_friction}</mu1>
+  <mu2>${standard_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo>
+
+<gazebo reference="lidar">
+  <material>${lidar_color}</material>
+  <mu1>${standard_friction}</mu1>
+  <mu2>${standard_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo>
+
+ <!-- <gazebo reference="imu">
+  <mu1>${standard_friction}</mu1>
+  <mu2>${standard_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo> -->
+
+<gazebo reference="camera">
+  <material>${camera_color}</material>
+  <mu1>${standard_friction}</mu1>
+  <mu2>${standard_friction}</mu2>
+  <selfCollide>true</selfCollide>
+</gazebo> 
+
+</robot>

@@ -1,0 +1,335 @@
+<?xml version="1.0"?>
+<robot name="roboai" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find roboai_project)/gazebo/roboai_robot.gazebo"/>
+  <!-- <xacro:include filename="$(find roboai_project)/gazebo/plugins_roboai.gazebo"/> -->
+
+
+  <!-- ================= BASE LINK ================= -->
+  <link name="base_link">
+
+   <inertial>
+			<origin rpy="0 0 0" xyz="-0.002760040106013823 -0.001188341092731165 0.0718803300182357" />
+			<mass value="0.5998126574179536" />
+			<inertia ixx="0.001977" ixy="-1.9e-05" ixz="1.6e-05" iyy="0.001845" iyz="3.1e-05"
+				izz="0.001587" />
+		</inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find roboai_project)/models/mesh/meshes/base_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+       <mesh filename="file://$(find roboai_project)/models/mesh/meshes/base_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+  <!-- ================= LEFT WHEEL ================= -->
+    <link name="wheel_left">
+
+   	<inertial>
+			<origin rpy="0 0 0"
+				xyz="-1.3200802984753013e-07 0.015889975585968247 2.563618809944823e-07" />
+			<mass value="0.2334125809795772" />
+			<inertia ixx="9.6e-05" ixy="0.0" ixz="0.0" iyy="0.00016" iyz="-0.0" izz="9.6e-05" />
+		</inertial>
+
+    <visual>
+      <origin rpy="0 0 0" xyz="-0.0325 -0.07073 -0.03245" />
+      <geometry>
+        <mesh filename="file://$(find roboai_project)/models/mesh/meshes/wheel_left.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0325 -0.07073 -0.03245" />
+      <geometry>
+        <mesh filename="file://$(find roboai_project)/models/mesh/meshes/wheel_left.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+
+  </link> 
+
+  <!-- ================= RIGHT WHEEL ================= -->
+  <link name="wheel_right">
+
+    <inertial>
+			<origin rpy="0 0 0"
+				xyz="-1.3588436534317516e-07 -0.01588997385974819 2.4327475205837557e-07" />
+			<mass value="0.23341302374485867" />
+			<inertia ixx="9.6e-05" ixy="-0.0" ixz="0.0" iyy="0.00016" iyz="0.0" izz="9.6e-05" />
+		</inertial>
+
+    <visual>
+      <origin xyz="-0.0325 0.07073 -0.03245" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find roboai_project)/models/mesh/meshes/wheel_right.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      
+      <origin xyz="-0.0325 0.07073 -0.03245" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find roboai_project)/models/mesh/meshes/wheel_right.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+
+  </link>
+  	<link name="caster">
+		<inertial>
+			<origin rpy="0 0 0"
+				xyz="-0.01100000059604822 -1.4270326137978878e-17 -0.006845279720279717" />
+			<mass value="0.02931481955170001" />
+			<inertia ixx="2e-06" ixy="-0.0" ixz="0.0" iyy="2e-06" iyz="-0.0" izz="1e-06" />
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0.032 -0.0 -0.01915" />
+			<geometry>
+				<mesh filename="file://$(find roboai_project)/models/mesh/meshes/caster.stl"
+					scale="0.001 0.001 0.001" />
+			</geometry>
+			<!-- <material name="black" /> -->
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0.032 -0.0 -0.01915" />
+			<geometry>
+				<mesh filename="file://$(find roboai_project)/models/mesh/meshes/caster.stl"
+              scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+  	<link name="lidar">
+		<inertial>
+			<origin rpy="0 0 0"
+				xyz="-1.2613740557063325e-17 4.204580185687775e-18 0.00500000000000006" />
+			<mass value="0.040152630360403944" />
+			<inertia ixx="1.1e-05" ixy="0.0" ixz="0.0" iyy="1.1e-05" iyz="-0.0" izz="2.2e-05" />
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0.0 -0.0 -0.19615" />
+			<geometry>
+				<mesh filename="file://$(find roboai_project)/models/mesh/meshes/lidar_top.stl"
+              scale="0.001 0.001 0.001"/>
+			</geometry>
+			<!-- <material name="blue" /> -->
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0.0 -0.0 -0.19615" />
+			<geometry>
+				<mesh filename="file://$(find roboai_project)/models/mesh/meshes/lidar_top.stl"
+              scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+  
+  	<link name="camera">
+		<inertial>
+			<origin rpy="0 0 0"
+				xyz="-0.000736316919000779 9.521361965188852e-15 0.01215919671545948" />
+			<mass value="0.011070080401829364" />
+			<inertia ixx="1e-06" ixy="-0.0" ixz="0.0" iyy="1e-06" iyz="0.0" izz="1e-06" />
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="-0.061 -0.0 -0.11515" />
+			<geometry>
+				<mesh filename="file://$(find roboai_project)/models/mesh/meshes/camera.stl"
+              scale="0.001 0.001 0.001"/>
+			</geometry>
+			<!-- <material name="grey" /> -->
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="-0.061 -0.0 -0.11515" />
+			<geometry>
+				<mesh filename="file://$(find roboai_project)/models/mesh/meshes/camera.stl"
+              scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+	<link name="camera_2"/>
+
+ <joint name="motor_left" type="continuous">
+		<origin rpy="0 0 0" xyz="0.0325 0.07073 0.03245" />
+		<parent link="base_link" />
+		<child link="wheel_left" />
+		<axis xyz="0 1 0" />
+	</joint>
+
+<joint name="motor_right" type="continuous">
+		<origin rpy="0 0 0" xyz="0.0325 -0.07073 0.03245" />
+		<parent link="base_link" />
+		<child link="wheel_right" />
+		<axis xyz="0 1 0" />
+	</joint>
+  	<joint name="Rigid3" type="fixed">
+		<origin rpy="0 0 0" xyz="-0.032 0.0 0.01915" />
+		<parent link="base_link" />
+		<child link="caster" />
+	</joint>
+  <joint name="Rigid4" type="fixed">
+		<origin rpy="0 0 0" xyz="0 0 0.15" />
+		<parent link="base_link" />
+		<child link="lidar" />
+	</joint>
+
+  	<joint name="Rigid9" type="fixed">
+		<origin rpy="0 0 0" xyz="0.09 0 0.11" />
+		<parent link="base_link" />
+		<child link="camera" />
+	</joint>
+
+  	<joint name="Rigid10" type="fixed">
+		<origin rpy="0 0 0" xyz="-0.2 0 0.2" />
+		<parent link="base_link" />
+		<child link="camera_2" />
+	</joint>
+<!-- GAZEBO PLUGINS!!!!!! -->
+ <!-- DIFF DRIVE!!! -->
+<gazebo>
+  <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+
+    <left_joint>motor_left</left_joint>
+    <right_joint>motor_right</right_joint>
+
+    <wheel_separation>0.17186</wheel_separation>
+    <wheel_diameter>0.065</wheel_diameter>
+
+    <max_wheel_torque>20</max_wheel_torque>
+    <max_wheel_acceleration>1.0</max_wheel_acceleration>
+
+    <publish_odom>true</publish_odom>
+    <publish_odom_tf>true</publish_odom_tf>
+    <publish_wheel_tf>false</publish_wheel_tf>
+
+    <odometry_frame>odom</odometry_frame>
+    <robot_base_frame>base_link</robot_base_frame>
+
+  </plugin>
+</gazebo>
+
+<!-- LIDAR!!!! -->
+<gazebo reference="lidar">
+		<sensor name="sim_lidar" type="ray">
+			<always_on>true</always_on>
+			<visualize>false</visualize>
+			<update_rate>10</update_rate>
+			<ray>
+			<scan>
+				<horizontal>
+				<samples>720</samples>
+				<resolution>1.000000</resolution>
+				<min_angle>-3.14</min_angle>
+				<max_angle>3.14</max_angle>
+				</horizontal>
+			</scan>
+			<range>
+				<min>0.05</min>
+				<max>20.0</max>
+				<resolution>0.015000</resolution>
+			</range>
+			<noise>
+				<type>gaussian</type>
+				<mean>0.0</mean>
+				<stddev>0.01</stddev>
+			</noise>
+			</ray>
+			<plugin name="ttb_pro_lidar" filename="libgazebo_ros_ray_sensor.so">
+			<ros>
+				<remapping>~/out:=scan</remapping>
+			</ros>
+			<output_type>sensor_msgs/LaserScan</output_type>
+			<frame_name>lidar</frame_name>
+			</plugin>
+		</sensor>
+		</gazebo> 
+<!-- 
+		CAMERAA!!!! -->
+		<gazebo reference="camera">
+  <sensor type="camera" name="camera_1">
+    <update_rate>30.0</update_rate>
+    <camera name="usb_camera">
+      <horizontal_fov>1.3962634</horizontal_fov>
+      <image>
+        <width>1500</width>
+        <height>1500</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.002</near>
+        <far>300</far>
+      </clip>
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.007</stddev>
+      </noise>
+    </camera>
+    <plugin name="camera_controller_pi" filename="libgazebo_ros_camera.so">
+      <alwaysOn>true</alwaysOn>
+      <updateRate>0.0</updateRate>
+      <cameraName>/camera_1</cameraName>
+      <imageTopicName>/usb_cam_node/image</imageTopicName>
+      <cameraInfoTopicName>camera_info_1</cameraInfoTopicName>
+      <frameName>camera_1</frameName>
+      <hackBaseline>0.07</hackBaseline>
+      <distortionK1>0.0</distortionK1>
+      <distortionK2>0.0</distortionK2>
+      <distortionK3>0.0</distortionK3>
+      <distortionT1>0.0</distortionT1>
+      <distortionT2>0.0</distortionT2>
+    </plugin>
+  </sensor>
+</gazebo>
+<!-- 
+CAMERA2!!!!! -->
+<gazebo reference="camera_2">
+  <sensor type="camera" name="camera_2">
+    <update_rate>30.0</update_rate>
+    <camera name="usb_camera">
+      <horizontal_fov>1.3962634</horizontal_fov>
+      <image>
+        <width>1500</width>
+        <height>1500</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.002</near>
+        <far>300</far>
+      </clip>
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.007</stddev>
+      </noise>
+    </camera>
+    <plugin name="camera_controller_pi1" filename="libgazebo_ros_camera.so">
+      <alwaysOn>true</alwaysOn>
+      <updateRate>0.0</updateRate>
+      <cameraName>/camera_2</cameraName>
+      <imageTopicName>/usb_cam_node/image</imageTopicName>
+      <cameraInfoTopicName>camera_info_2</cameraInfoTopicName>
+      <frameName>camera_2</frameName>
+      <hackBaseline>0.07</hackBaseline>
+      <distortionK1>0.0</distortionK1>
+      <distortionK2>0.0</distortionK2>
+      <distortionK3>0.0</distortionK3>
+      <distortionT1>0.0</distortionT1>
+      <distortionT2>0.0</distortionT2>
+    </plugin>
+  </sensor>
+</gazebo>
+
+</robot>
